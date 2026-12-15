@@ -4,6 +4,43 @@ An app that makes use of of PS1 and PS2 game discs from your optical drive. It's
 
 When you insert a disc, the app works out whether it's a PS1 or PS2 game and identifies the title from its serial number, using the PCSX2 and DuckStation game databases. It then dumps the disc into a folder named after the game. The dumping itself is done by [redumper](https://github.com/superg/redumper), a tool built for accurate, preservation quality copies; this app is a simple Qt front end on top of it.
 
+## Installation
+
+The app runs on Windows 10 and 11. Requires an optical drive for disc reading functionality.
+
+### What you Need.
+- [Qt](https://www.qt.io/download) 6.10 or  later. The Offline Installer works and includes Qt creator, MinGW compiler kit and CMake.
+- A C++20 Compilier and CMake 3.24 or later (Included with QT installation)
+- [redumper](https://github.com/superg/redumper) Windows release
+- `GameIndex.yaml` from [PCSX2](https://github.com/PCSX2/pcsx2) and `gamedb.yaml` from [DuckStation](https://github.com/stenzek/duckstation).
+
+### Build it
+1. Clone the repository, or download as a ZIP and unzip it:
+   ```
+   git clone https://github.com/marci0garcia/Universal-Console-Disc-Reader.git
+   ```
+2. Open Qt creater and choose **File > Open File or Project**, then select the repostiory's CMakeLists.txt`.
+3. On the **Configure Project** screen, tick the kit named like **Desktop Qt 6.x MinGW 64-bit** and click **Configure Project**.
+4. Open the **Projects** tab (`Ctrl+5`), go to **Build**, and set **Build type** to **Release**.
+5. Press the hammer icon (`Ctrl+B`) to build.
+
+### Set up the app folder
+6. Run Qt's deploy tool so the app can find its Qt libraries. Open the **Qt 6.x (MinGW 64-bit)** command prompt from the Start menu and run it on the built program:
+   ```
+   windeployqt --release "C:\path\to\build\UniversalConsole.exe"
+   ```
+   If you built a Debug version, use `--debug` instead of `--release`.
+7. Copy `redumper.exe`, `GameIndex.yaml` and `gamedb.yaml` into the same folder as `UniversalConsole.exe`.
+8. Launch `UniversalConsole.exe` from that folder.
+9. Check the log at the bottom of the window. It should say how many titles were loaded. If it says 0, the databases weren't found (see below).
+
+### Troubleshooting
+
+1. "Qt6Gui.dll was not found" (or another missing DLL) when launching -> Run `windeployqt` on the program (step 6). It works from Qt Creator because Qt Creator adds Qt to the path for you. 
+2.  The log says 0 titles loaded -> Put `GameIndex.yaml` and `gamedb.yaml` next to the program and launch it from that folder. 
+3. Qt Creator shows no kit -> Go to **Edit > Preferences > Kits > Qt Versions > Add** and select `qmake.exe` from your Qt install's kit folder. 
+4. Disc check or dump fails -> Make sure `redumper.exe` is in the same folder and you launched the app from there. 
+
 ## Usage
 
 ### Starting the app
